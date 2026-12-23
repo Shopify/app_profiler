@@ -101,10 +101,10 @@ module AppProfiler
       app.instance_variable_set(:@yarn_initialized, old_yarn_setup)
     end
 
-    def reset_process_queue_thread
-      Storage::GoogleCloudStorage.send(:init_queue)
-      Storage::GoogleCloudStorage.instance_variable_get(:@process_queue_thread)&.kill
-      Storage::GoogleCloudStorage.instance_variable_set(:@process_queue_thread, nil)
+    def reset_process_queue_thread(storage = Storage::GoogleCloudStorage)
+      storage.send(:init_queue)
+      storage.instance_variable_get(:@process_queue_thread)&.kill
+      storage.instance_variable_set(:@process_queue_thread, nil)
     end
   end
 end
