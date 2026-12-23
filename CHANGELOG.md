@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Support async uploads in any storage that inherits from `BaseStorage`, not only `GoogleCloudStorage`.
+
 ## [0.7.1] - 2026-10-27
 
 - Remove the unused `mutex_m` runtime dependency.

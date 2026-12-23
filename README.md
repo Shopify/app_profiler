@@ -365,6 +365,16 @@ AppProfiler.storage.credentials = { "key" => "value" }
 Rails.application.config.app_profiler.storage_credentials = { "key" => "value" }
 ```
 
+To store profiles elsewhere, inherit from `AppProfiler::Storage::BaseStorage` and define `upload`. It should return an object that responds to `url`, or a falsy value if the upload failed. Async uploads go through a background queue that calls `upload`; override `enqueue_upload` to handle them differently.
+
+```ruby
+class MyStorage < AppProfiler::Storage::BaseStorage
+  def self.upload(profile)
+    # Store and delete profile.file, then return an object that responds to `url`.
+  end
+end
+```
+
 Note that in `development` and `test` modes the file isn't uploaded. Instead, it is viewed via the `Middleware::ViewAction`. If you want to change that, use the `middleware_action` configuration:
 
 ```ruby

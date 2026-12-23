@@ -504,6 +504,7 @@ module AppProfiler
       AppProfiler.storage = AppProfiler::Storage::GoogleCloudStorage
       yield
     ensure
+      reset_process_queue_thread
       AppProfiler.storage = old_storage
     end
 
